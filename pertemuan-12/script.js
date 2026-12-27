@@ -9,70 +9,70 @@ navToggle.addEventListener("click", () => {
     navToggle.setAttribute("aria-label", "Buka navigasi");
   }
 });
-const contactForm = document.getElementById("contactForm");
-const formFeedback = document.getElementById("formFeedback");
-const namaInput = document.getElementById("nama");
-const emailInput = document.getElementById("email");
-const semesterInput = document.getElementById("semester");
-const tanggalInput = document.getElementById("tanggal");
-const prodiInput = document.getElementById("prodi");
-const pesanInput = document.getElementById("pesan");
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  formFeedback.className = "form-feedback-error";
-  const nama = namaInput.value.trim();
-  if (nama.length < 3 || nama.length > 50) {
-    formFeedback.textContent = "Nama lengkap harus diisi 3 sampai 50 karakter.";
-    return;
-  }
-  const email = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(email)) {
-    formFeedback.textContent = "Masukkan alamat email yang valid.";
-    return;
-  }
-  const semester = Number(semesterInput.value);
-  if (semesterInput.value === "" || semester < 1 || semester > 14) {
-    formFeedback.textContent = "Semester harus diisi dengan angka 1 sampai 14.";
-    return;
-  }
-  const tanggal = tanggalInput.value;
-  if (tanggal === "") {
-    formFeedback.textContent = "Tanggal kunjungan harus diisi.";
-    return;
-  }
-  const jenisPesan = document.querySelector(
-    'input[name="jenis_pesan"]:checked',
-  );
-  if (!jenisPesan) {
-    formFeedback.textContent = "Pilih jenis pesan.";
-    return;
-  }
-  const topikDipilih = document.querySelectorAll('input[name="minat[]"]:checked');
-  if (topikDipilih.length === 0) {
-    formFeedback.textContent = "Pilih minimal satu topik yang diminati.";
-    return;
-  }
-  const prodi = prodiInput.value;
-  if (prodi === "") {
-    formFeedback.textContent = "Pilih program studi.";
-    return;
-  }
-  const pesan = pesanInput.value.trim();
-  if (pesan.length === 0) {
-    formFeedback.textContent = "Pesan harus diisi.";
-    return;
-  }
-  if (pesan.length > 300) {
-    formFeedback.textContent = "Pesan maksimal 300 karakter.";
-    return;
-  }
-  formFeedback.textContent = "Form berhasil divalidasi.";
-  formFeedback.className = "form-feedback-success";
-});
-contactForm.addEventListener("reset", () => {
-  formFeedback.textContent = "";
-});
-contactForm.addEventListener("input", () => {
-  formFeedback.textContent = "";
-});
+// P12: Validasi formulir kontak di sisi klien.
+const contactForm = document.querySelector('[data-validation="contact"]');
+
+if (contactForm) {
+  contactForm.addEventListener("submit", (event) => {
+    let valid = true;
+
+    const setError = (id, pesan) => {
+      const elemen = document.getElementById(id);
+      if (elemen) {
+        elemen.textContent = pesan;
+      }
+      if (pesan !== "") {
+        valid = false;
+      }
+    };
+
+    const nama = document.getElementById("nama").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const semester = document.getElementById("semester").value.trim();
+    const tanggal = document.getElementById("tanggal").value.trim();
+    const jenisPesan = contactForm.querySelector('input[name="jenis_pesan"]:checked');
+    const minat = contactForm.querySelectorAll('input[name="minat[]"]:checked');
+    const prodi = document.getElementById("prodi").value;
+    const pesan = document.getElementById("pesan").value.trim();
+
+    setError("namaError", (nama.length < 3 || nama.length > 50)
+      ? "Nama harus diisi 3 sampai 50 karakter." : "");
+
+    setError("emailError", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? "" : "Alamat email tidak valid.");
+
+    const semesterAngka = Number(semester);
+    setError("semesterError",
+      (semester === "" || !Number.isInteger(semesterAngka) || semesterAngka < 1 || semesterAngka > 14)
+      ? "Semester harus berupa angka 1 sampai 14." : "");
+
+    setError("tanggalError", tanggal === ""
+      ? "Tanggal kunjungan harus diisi." : "");
+
+    setError("jenisPesanError", jenisPesan
+      ? "" : "Pilih jenis pesan.");
+
+    setError("minatError", minat.length === 0
+      ? "Pilih minimal satu topik yang diminati." : "");
+
+    setError("prodiError", prodi === ""
+      ? "Pilih program studi." : "");
+
+    setError("pesanError", (pesan === "" || pesan.length > 300)
+      ? "Pesan harus diisi dan maksimal 300 karakter." : "");
+
+    // P12: Hanya cegah pengiriman jika tidak valid.
+    // Jika valid, biarkan formulir terkirim ke PHP.
+    if (!valid) {
+      event.preventDefault();
+    }
+  });
+
+  contactForm.addEventListener("input", (event) => {
+    const errorId = event.target.id + "Error";
+    const elemen = document.getElementById(errorId);
+    if (elemen) {
+      elemen.textContent = "";
+    }
+  });
+}
