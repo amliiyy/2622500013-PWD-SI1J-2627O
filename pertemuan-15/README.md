@@ -33,3 +33,28 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 **Catatan hasil pemeriksaan:** Aplikasi P14 dapat diakses melalui localhost, data kontak tampil, data dummy UjiP15 berhasil ditambahkan, dan namanya berhasil diubah menjadi UjiP15Edit melalui formulir edit.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+## B.2 Pemeriksaan Struktur Direktori dan Lingkungan Pengembangan
+**Lokasi direktori proyek:**
+`C:\laragon\www\pwb\2627o\si1j\2622500013-PWD-SI1J-26270\pertemuan-15\`
+**Hasil pemeriksaan struktur direktori:**
+- `index.php`: Tersedia
+- `fungsi.php`: Tersedia
+- `koneksi.php`: Tersedia
+- `script.js`: Tersedia
+- `style.css`: Tersedia
+- `README.md`: Tersedia
+- `db-p14-db_pwd_2622500013.sql`: Tersedia
+- Direktori `img/` dan berkas `foto-profil.jpg`: Tersedia
+**Hasil pemeriksaan layanan:**
+- Apache: Berjalan
+- MySQL: Berjalan
+**Alamat aplikasi P15:**
+`http://localhost/pwb/2627o/si1j/2622500013-PWD-SI1J-26270/pertemuan-15/`
+**Hasil pengujian aplikasi:**
+- Halaman utama: Dapat diakses
+- Tampilan profil dan navigasi: Sesuai
+- Penyajian data kontak: Data berhasil ditampilkan
+**Catatan hasil pemeriksaan:**
+Struktur direktori pertemuan-15 sesuai susunan modul, layanan Apache dan MySQL berjalan, dan aplikasi P15 dapat diakses melalui localhost dengan data kontak tampil.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
