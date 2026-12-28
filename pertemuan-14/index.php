@@ -361,9 +361,15 @@ switch ($programStudi) {
         </div>
       <?php endif; ?>
 
-      <form id="contactForm" data-validation="contact" action="index.php" method="post" novalidate>
-                          <?php if ($recordDitemukan): ?><input type="hidden" name="id" value="<?= (int) $dataEdit["id"] ?>">
-        <?php endif; ?>
+      <form id="contactForm" class="js-contact-form <?= $modeEdit ? 'form-edit' : 'form-tambah' ?>"
+  <?= !$modeEdit ? 'data-validation="contact"' : '' ?>
+  action="index.php" method="post" novalidate>
+  <?php if ($modeEdit && $recordDitemukan): ?>
+    <input type="hidden" name="aksi" value="update" />
+    <input type="hidden" name="id" value="<?= bersihkan($dataEdit["id"]); ?>" />
+  <?php elseif (!$modeEdit): ?>
+    <input type="hidden" name="aksi" value="tambah" />
+  <?php endif; ?>
         <div>
           <label for="nama">Nama</label>
           <input type="text" id="nama" name="nama" maxlength="50"
@@ -438,7 +444,13 @@ switch ($programStudi) {
           <small class="error-message" id="pesanError"></small>
         </div>
 
-        <button type="submit"><?= $recordDitemukan ? "Simpan Perubahan" : "Kirim" ?></button>
+        <?php if ($modeEdit && $recordDitemukan): ?>
+  <button type="submit">Simpan Perubahan</button>
+  <a href="index.php#contact">Batal</a>
+<?php elseif (!$modeEdit): ?>
+  <button type="submit">Kirim</button>
+  <button type="reset">Batal</button>
+<?php endif; ?>
       </form>
             <?php if (isset($_GET["id"]) && $pesanEdit !== ""): ?>
         <p><?= bersihkan($pesanEdit); ?></p>

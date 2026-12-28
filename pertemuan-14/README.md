@@ -137,3 +137,60 @@ Proses UPDATE P14 diawali dari formulir edit yang mengirimkan data perubahan, ni
 **Status pembelajaran:** Selesai
 
 **Perubahan kode:** Belum ada pada tahap C. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
+## D.1 Pemeriksaan Struktur Formulir Edit
+- Berkas yang diperiksa: `index.php`
+- Elemen formulir: `#contactForm`
+- Metode formulir: `POST`
+- Tujuan pengiriman: `index.php`
+- Pencegahan pengiriman pada mode edit: Tidak ditemukan, pengiriman formulir edit sudah aktif dari baseline
+- Data lama pada formulir edit: Ditampilkan
+- Tombol formulir tambah: Tersedia
+
+**Hasil pemeriksaan aktual:**
+Formulir menggunakan metode POST dengan tujuan `index.php`. Data lama ditampilkan pada mode edit. Struktur awal belum membedakan class mode formulir dan belum mengirimkan nilai aksi, sehingga disesuaikan pada D.2 dan D.3.
+
+**Status pemeriksaan:** Selesai
+
+## D.2 Mengaktifkan Pengiriman Formulir Edit
+- Berkas: `index.php`
+- Lokasi perubahan: Elemen pembuka `#contactForm`
+- Metode pengiriman: `POST`
+- Atribut `onsubmit="return false;"`: Sudah dihapus
+
+**Hasil pemeriksaan aktual:**
+Elemen pembuka formulir menggunakan class `form-edit` pada mode edit dan `form-tambah` pada mode tambah. Atribut `data-validation="contact"` hanya diterapkan pada mode tambah. Formulir edit dapat dikirim menggunakan metode POST.
+
+**Status:** Selesai
+
+**Catatan:** Pengiriman formulir telah diaktifkan. Informasi aksi dan primary key ditambahkan pada tahap berikutnya.
+
+## D.3 Pengiriman Aksi dan Primary Key
+**Hasil pemeriksaan:**
+- Mode edit dengan record ditemukan: Mengirimkan `aksi=update` dan hidden `id` sesuai primary key record
+- Mode tambah: Mengirimkan `aksi=tambah`
+- Mode edit dengan record tidak ditemukan: Tidak mengirimkan aksi update maupun primary key
+
+**Catatan hasil pemeriksaan:**
+Input tersembunyi diletakkan setelah elemen pembuka formulir. Nilai `id` diambil dari `$dataEdit["id"]` dan diamankan menggunakan `bersihkan()`.
+
+**Status:** Selesai
+**Catatan kendala:** Tidak ada.
+
+## D.4 Pemisahan Tombol Formulir Tambah dan Edit
+**Hasil pemeriksaan formulir tambah:**
+- Tombol Kirim: Ditampilkan
+- Tombol Batal: Ditampilkan
+
+**Hasil pemeriksaan formulir edit:**
+- Tombol Simpan Perubahan: Ditampilkan
+- Tautan Batal: Ditampilkan
+- Tujuan tautan Batal: Sesuai, menuju `index.php#contact`
+
+**Hasil pemeriksaan record tidak ditemukan:**
+- Tombol pengiriman formulir: Tidak ditampilkan
+
+**Catatan hasil pengujian:**
+Mode tambah menampilkan tombol Kirim dan Batal. Mode edit ID 7 menampilkan tombol Simpan Perubahan dan tautan Batal. Mode edit ID 999 tidak menampilkan tombol pengiriman formulir.
+
+**Status:** Selesai
+**Catatan kendala:** Tidak ada.
