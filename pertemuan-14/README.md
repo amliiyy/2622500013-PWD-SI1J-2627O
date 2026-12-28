@@ -116,3 +116,24 @@ Basis data dan tabel kontak tersedia di phpMyAdmin. Atribut `id` bertipe INT, me
 **Status pemeriksaan:** Berhasil
 
 **Catatan kendala:** Tidak ada.
+
+## C. Pemahaman Alur Validasi dan Penyimpanan Perubahan Data
+
+Materi yang telah dipelajari:
+1. Alur UPDATE tahap kedua.
+2. Pengiriman data formulir edit menggunakan POST.
+3. Pemeriksaan metode permintaan dan aksi formulir.
+4. Validasi primary key sebelum UPDATE.
+5. Normalisasi dan validasi data masukan.
+6. Penyimpanan perubahan menggunakan MySQLi Prepared Statement.
+7. Pola Post-Redirect-Get (PRG) dan flash message.
+8. Pemertahanan nilai masukan menggunakan session.
+9. Verifikasi perubahan melalui operasi READ.
+
+**Hasil pemahaman:**
+
+Proses UPDATE P14 diawali dari formulir edit yang mengirimkan data perubahan, nilai aksi `update`, dan primary key melalui POST. Peladen memeriksa metode permintaan, aksi formulir, dan primary key, kemudian menormalisasi serta memvalidasi data masukan. Setelah record dipastikan tersedia, perubahan disimpan menggunakan kueri UPDATE dengan MySQLi Prepared Statement dan kondisi WHERE berdasarkan primary key. Pola PRG dan flash message digunakan untuk menyampaikan hasil pemrosesan, sedangkan nilai masukan dipertahankan melalui session apabila validasi atau UPDATE gagal. Keberhasilan perubahan diverifikasi melalui operasi READ.
+
+**Status pembelajaran:** Selesai
+
+**Perubahan kode:** Belum ada pada tahap C. Pembahasan bagian C berfokus pada pemahaman konsep dan alur pengembangan P14.
