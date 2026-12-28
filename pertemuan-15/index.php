@@ -91,7 +91,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $aksi = $_POST["aksi"] ?? "";
 $idUpdate = filter_var($_POST["id"] ?? null, FILTER_VALIDATE_INT);
 
-if (!in_array($aksi, ["tambah", "update"], true)) {
+// P15: menambahkan aksi hapus
+if (!in_array($aksi, ["tambah", "update", "hapus"], true)) {
   $errors[] = "Aksi formulir tidak valid.";
 }
 
