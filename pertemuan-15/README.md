@@ -23,3 +23,13 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 - Fokus pengembangan: Penghapusan data melalui POST dan integrasi CRUD pada satu tabel.
 - Status: Ruang lingkup pengembangan telah dipahami.
 - Perubahan kode: Belum dilakukan pada tahap ini.
+## B.1 Pemeriksaan Artefak P14
+- Direktori sumber: `pertemuan-14/`
+- Status aplikasi: Dapat dijalankan
+- Fitur READ: Data berhasil ditampilkan
+- Fitur CREATE: Berhasil
+- Fitur UPDATE: Berhasil
+- Fitur DELETE: Belum tersedia pada baseline P14.
+**Catatan hasil pemeriksaan:** Aplikasi P14 dapat diakses melalui localhost, data kontak tampil, data dummy UjiP15 berhasil ditambahkan, dan namanya berhasil diubah menjadi UjiP15Edit melalui formulir edit.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
