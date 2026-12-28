@@ -58,3 +58,21 @@ Operasi CREATE, READ, dan UPDATE dari P14 tetap dipertahankan. Pengelolaan data 
 Struktur direktori pertemuan-15 sesuai susunan modul, layanan Apache dan MySQL berjalan, dan aplikasi P15 dapat diakses melalui localhost dengan data kontak tampil.
 **Status pemeriksaan:** Berhasil
 **Catatan kendala:** Tidak ada
+## B.3 Pemeriksaan Basis Data dan Tabel Kontak
+- Nama basis data: `db_pwd_2622500013`
+- Nama tabel: `tbl_kontak_2622500013`
+- Atribut primary key: `id`
+- Tipe data `id`: `INT`
+- `AUTO_INCREMENT`: Ya
+- Jumlah record saat pemeriksaan: 10
+- Record yang tersedia untuk pengujian: ID 1, 2, 3, 4, 5, 6, 7, 8, 10, 11
+**Hasil pemeriksaan:**
+- Basis data tersedia: Ya
+- Tabel kontak tersedia: Ya
+- Struktur atribut sesuai: Ya
+- Primary key dan `AUTO_INCREMENT` sesuai: Ya
+- Record kontak tersedia: Ya
+**Catatan hasil pemeriksaan:**
+Basis data db_pwd_2622500013 dan tabel tbl_kontak_2622500013 tersedia, atribut id bertipe INT sebagai primary key dengan AUTO_INCREMENT, dan terdapat 10 record termasuk data dummy ID 11 untuk pengujian DELETE.
+**Status pemeriksaan:** Berhasil
+**Catatan kendala:** Tidak ada
