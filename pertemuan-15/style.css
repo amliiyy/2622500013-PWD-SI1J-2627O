@@ -245,3 +245,17 @@
         #contact { 
            grid-column: 1 / -1; 
         }
+        .form-delete {
+    margin: 8px 0 16px;
+    }
+
+button.btn-delete {
+    background-color: #b91c1c !important;    color: #ffffff;
+    border: none;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+button.btn-delete:hover {
+    background-color: #991b1b;
+}

@@ -324,7 +324,7 @@ switch ($programStudi) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profil Mahasiswa</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -541,8 +541,13 @@ switch ($programStudi) {
           <?php foreach ($dataKontak as $kontak): ?>
                           <!-- P13 -->
               <p><strong>ID:</strong> <?= bersihkan($kontak["id"] ?? ""); ?></p>
-              <p><a href="index.php?id=<?= bersihkan($kontak["id"] ?? ""); ?>#contact">Edit</a></p>
-            <li>
+            <p>
+              <a href="index.php?id=<?= bersihkan($kontak["id"] ?? ""); ?>#contact">Edit</a>
+            </p>
+            <form method="post" action="index.php#contact" class="form-delete">
+<input type="hidden" name="id" value="<?= bersihkan($kontak["id"] ?? ""); ?>">
+              <button type="submit" name="aksi" value="hapus" class="btn-delete" onclick="return confirm('Yakin ingin menghapus data ini?');">Delete</button>
+            </form>            <li>
               <strong><?= htmlspecialchars($kontak["nama"] ?? "", ENT_QUOTES, "UTF-8") ?></strong>
               (<?= htmlspecialchars($kontak["email"] ?? "", ENT_QUOTES, "UTF-8") ?>) -
               Semester <?= htmlspecialchars($kontak["semester"] ?? "", ENT_QUOTES, "UTF-8") ?>,
